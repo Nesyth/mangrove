@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "apps/*"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.88"
+license = "GPL-3.0-only"
+publish = false
+
+[workspace.dependencies]
+windows-sys = "0.61.2"
+mangrove-ui = { path = "crates/ui" }
+mangrove-catalog = { path = "crates/catalog" }
+mangrove-pad = { path = "crates/pad" }
+mangrove-process = { path = "crates/process" }
+mangrove-hook = { path = "crates/hook" }
+mangrove-game = { path = "crates/game" }
+mangrove-app = { path = "crates/app" }
+
+[profile.release]
+opt-level = 3
+debug = 1

@@ -1,0 +1,22 @@
+[package]
+name = "mangrove-loader-xinput"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+rust-version.workspace = true
+build = "../mangrove-loader/build.rs"
+
+[lib]
+name = "xinput1_4"
+crate-type = ["cdylib"]
+path = "../mangrove-loader/src/lib.rs"
+
+[dependencies]
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+    "Win32_Security",
+] }
